@@ -1,13 +1,19 @@
 package com.freedomfighter.readersnotes.ui
 
 import android.content.Intent
+import android.provider.OpenableColumns
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.focus.onFocusChanged
+import com.freedomfighter.readers.speech.share.ModelFiles
 import com.freedomfighter.readersnotes.data.Pictures
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -685,10 +691,44 @@ fun SettingsScreen(nav: Nav, app: App) {
                 // option: a note is a few sentences, the careful model costs seconds and halves the
                 // mistakes (measured 2026-09-18: 10 to 11 % of words wrong against 4 to 5 %).
                 Small(stringResource(R.string.dictation_hint), Modifier.padding(horizontal = rowPadH).padding(top = 8.dp, bottom = 4.dp), maxLines = 4)
+                var modelRefreshTick by remember { mutableIntStateOf(0) }
+                var importingModel by remember { mutableStateOf(false) }
+                var importModelMsg by remember { mutableStateOf("") }
+                val modelScope = rememberCoroutineScope()
+                val pickModel = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                    if (uri == null) return@rememberLauncherForActivityResult
+                    importingModel = true
+                    importModelMsg = ""
+                    modelScope.launch {
+                        val slot = withContext(Dispatchers.IO) {
+                            val allowed = setOf(Models.NORMAL.file, Models.HIGH.file)
+                            val allSlots = listOf(Models.NORMAL.file, Models.HIGH.file, "qwen2.5-3b-instruct-q4_k_m.gguf", "gemma-3-4b-it-Q4_K_M.gguf")
+                            val preExisting = allSlots.filter { ModelFiles.own(context, it).isFile }.toSet()
+                            val hint = runCatching {
+                                context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                                    if (c.moveToFirst()) c.getString(0) else null
+                                }
+                            }.getOrNull()
+                            val got = ModelFiles.importLocalUri(context, uri, hint)
+                            if (got != null && got !in allowed) {
+                                if (got !in preExisting) {
+                                    ModelFiles.own(context, got).delete()
+                                    ModelFiles.refresh()
+                                }
+                                null
+                            } else got
+                        }
+                        importingModel = false
+                        modelRefreshTick++
+                        importModelMsg = if (slot != null) context.getString(R.string.local_model_imported, slot)
+                        else context.getString(R.string.local_model_unrecognised)
+                    }
+                }
                 val chosen = Models.byKey(s.dictationModel)
                 val downloading by Models.downloading.collectAsState()
                 listOf(Models.HIGH, Models.NORMAL).forEach { m ->
-                    val state = when { Models.isDownloaded(context, m) -> ""; downloading >= 0 && m == chosen -> " · " + stringResource(R.string.phase_model, downloading); else -> " · " + stringResource(R.string.model_not_yet) }
+                    val here = remember(m, downloading, modelRefreshTick) { Models.isDownloaded(context, m) }
+                    val state = when { here -> ""; downloading >= 0 && m == chosen -> " · " + stringResource(R.string.phase_model, downloading); else -> " · " + stringResource(R.string.model_not_yet) }
                     val note = if (m == Models.HIGH) " · " + stringResource(R.string.recommended) + " · " + stringResource(R.string.quality_high_hint) else ""
                     TextRow(stringResource(if (m == Models.HIGH) R.string.quality_high else R.string.quality_normal), inverted = m == chosen,
                         secondary = stringResource(R.string.size_mb, m.mb) + note + state) { app.prefs.setDictationModel(m.key) }
@@ -698,6 +738,15 @@ fun SettingsScreen(nav: Nav, app: App) {
                     val all = Prefs.languages()
                     app.prefs.setDictationLanguage(all[(all.indexOf(s.dictationLanguage).coerceAtLeast(0) + 1) % all.size])
                 }
+                TextRow(
+                    stringResource(R.string.import_local_model),
+                    secondary = when {
+                        importingModel -> stringResource(R.string.importing_local_model)
+                        importModelMsg.isNotBlank() -> importModelMsg
+                        else -> stringResource(R.string.import_local_model_hint)
+                    },
+                    onClick = if (importingModel) null else ({ pickModel.launch(arrayOf("*/*")) })
+                )
                 Rule(Modifier.padding(vertical = 8.dp))
                 TextRow(themeName(s.theme), secondary = stringResource(R.string.colours)) { app.prefs.nextTheme() }
                 TextRow(when (s.textSize) { TextSize.SMALL -> "S"; TextSize.MEDIUM -> "M"; TextSize.LARGE -> "L" }, secondary = stringResource(R.string.text_size)) {

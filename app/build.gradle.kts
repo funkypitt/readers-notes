@@ -13,8 +13,8 @@ android {
         applicationId = "com.freedomfighter.readersnotes"
         minSdk = 26
         targetSdk = 36
-        versionCode = 24
-        versionName = "1.17.0"
+        versionCode = 25
+        versionName = "1.17.1"
     }
 
     buildTypes { release { isMinifyEnabled = false } }

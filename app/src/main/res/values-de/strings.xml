@@ -134,4 +134,9 @@
     <string name="eraser">Radierer</string>
     <string name="new_drawing">neue Zeichnung</string>
     <string name="link_recording">die Aufnahme öffnen</string>
+    <string name="import_local_model">lokale Modelldatei importieren (.bin)…</string>
+    <string name="importing_local_model">Modelldatei wird importiert…</string>
+    <string name="import_local_model_hint">installiert Whisper offline aus einer lokalen Kopie</string>
+    <string name="local_model_imported">Modell importiert: %1$s</string>
+    <string name="local_model_unrecognised">Modelldatei nicht erkannt (vollständige Whisper-.bin erwartet)</string>
 </resources>

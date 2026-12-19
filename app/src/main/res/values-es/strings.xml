@@ -134,4 +134,9 @@
     <string name="eraser">goma</string>
     <string name="new_drawing">nuevo dibujo</string>
     <string name="link_recording">abrir la grabación</string>
+    <string name="import_local_model">importar un archivo de modelo local (.bin)…</string>
+    <string name="importing_local_model">importando archivo de modelo…</string>
+    <string name="import_local_model_hint">instala Whisper sin red desde una copia archivada</string>
+    <string name="local_model_imported">modelo importado: %1$s</string>
+    <string name="local_model_unrecognised">archivo no reconocido (se esperaba un modelo Whisper .bin completo)</string>
 </resources>

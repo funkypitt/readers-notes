@@ -134,4 +134,9 @@
     <string name="eraser">ластик</string>
     <string name="new_drawing">новый рисунок</string>
     <string name="link_recording">открыть запись</string>
+    <string name="import_local_model">импортировать локальный файл модели (.bin)…</string>
+    <string name="importing_local_model">импорт файла модели…</string>
+    <string name="import_local_model_hint">устанавливает Whisper офлайн из сохранённой копии</string>
+    <string name="local_model_imported">модель импортирована: %1$s</string>
+    <string name="local_model_unrecognised">файл не распознан (ожидается полная модель Whisper .bin)</string>
 </resources>

@@ -135,4 +135,9 @@
     <string name="eraser">eraser</string>
     <string name="new_drawing">new drawing</string>
     <string name="link_recording">open the recording</string>
+    <string name="import_local_model">import local model file (.bin)…</string>
+    <string name="importing_local_model">importing model file…</string>
+    <string name="import_local_model_hint">installs Whisper offline from an archived copy</string>
+    <string name="local_model_imported">model imported: %1$s</string>
+    <string name="local_model_unrecognised">unrecognised model file (expected a complete Whisper .bin)</string>
 </resources>
