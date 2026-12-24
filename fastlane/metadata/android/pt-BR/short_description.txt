@@ -1,0 +1,1 @@
+Notas em texto simples, em preto e branco, para e-ink: um .txt cada uma; WebDAV

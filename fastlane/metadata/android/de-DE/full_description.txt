@@ -1,0 +1,11 @@
+Notizen als reiner Text, schwarz-weiß, nur Text, gemacht für E-Ink-Telefone und für alle, die Wörter ohne Verzierung wollen. Keine Icons, keine Farben: Weiß auf Schwarz oder Schwarz auf Weiß, Serif, Sans oder Mono, drei Textgrößen. Teil der Reader's-App-Familie (Reader's Launcher, Tasks, Calendar, Books…).
+
+Eine Liste, eine Seite. Eine Notiz ist eine Textdatei; ihre erste Zeile ist ihr Titel. Die Liste zeigt den Titel, das Änderungsdatum und die nächste Zeile. Antippen zum Schreiben, langes Drücken zum Teilen oder Löschen. Das Menü ⋯ sucht, synchronisiert, schaltet auf Weiß auf Schwarz um. Keine Formatierung, keine Farben. Eine Einstellung legt die Notizen auf Wunsch in Ordnern ab. Aus einer anderen App geteilter Text wird zu einer neuen Notiz.
+
+Synchronisation: Die Notizen liegen in einem Ordner auf einem beliebigen WebDAV-Server, je eine .txt-Datei, sodass ein Computer oder ein anderes Telefon gewöhnliche Dateien sieht. Infomaniak kDrive, Nextcloud und andere Server nehmen ihre übliche Adresse; der Ordner (Standard: „Notes“) wird angelegt, falls er fehlt. Die Synchronisation läuft beim Öffnen der App, beim Verlassen einer Notiz und aus dem Menü. ETags entscheiden, wer sich bewegt hat: Eine hier geänderte und dort unberührte Notiz wird hochgeladen; dort geändert und hier unberührt, wird sie heruntergeladen; auf beiden Seiten geändert, bleibt der Text des Servers als zweite Notiz erhalten („… (Kopie vom Server)“) und der eigene wird hochgeladen. Die Statuszeile unter der Liste sagt, was geschehen ist oder was schiefging. Ohne Server bleiben die Notizen einfach auf dem Telefon.
+
+Zwei Standard-Widgets für den Startbildschirm, für jeden Launcher: die letzte Notiz (eine Zeile, + für eine neue) und die letzten Notizen als Liste. Reader's Launcher zeigt dasselbe auf seiner Notizen-Kachel.
+
+Kein Konto bei irgendwem außer auf dem eigenen Server, kein Tracking. Englisch, Französisch, Deutsch, Spanisch, Portugiesisch, Russisch. Freie Software, MIT-Lizenz.
+
+Pierre Gallaz · entwickelt mit Claude Code

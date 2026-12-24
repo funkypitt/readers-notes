@@ -1,0 +1,11 @@
+Notas em texto simples, a preto e branco, só texto, feitas para telemóveis e-ink e para quem quer palavras sem decoração. Sem ícones, sem cores: branco sobre preto ou preto sobre branco, serif, sans ou mono, três tamanhos de texto. Faz parte da família de apps Reader's (Reader's Launcher, Tasks, Calendar, Books…).
+
+Uma lista, uma página. Uma nota é um ficheiro de texto; a primeira linha é o título. A lista mostra o título, quando foi alterada e a linha seguinte. Um toque para escrever, um toque longo para partilhar ou apagar. O menu ⋯ procura, sincroniza, passa para branco sobre preto. Sem formatação, sem cores. Uma definição arruma as notas em pastas, se quiser. Um texto partilhado a partir de outra app torna-se uma nova nota.
+
+Sincronização: as notas vivem numa pasta em qualquer servidor WebDAV, um ficheiro .txt cada uma, de modo que um computador ou outro telemóvel vê ficheiros comuns. Infomaniak kDrive, Nextcloud e os outros servidores usam o endereço habitual; a pasta («Notes» por omissão) é criada se não existir. A sincronização corre ao abrir a app, ao sair de uma nota e a partir do menu. Os etags decidem quem se mexeu: uma nota alterada aqui e intacta lá é enviada; alterada lá e intacta aqui, é descarregada; alterada dos dois lados, o texto do servidor fica como segunda nota («… (cópia do servidor)») e o seu é enviado. A linha de estado por baixo da lista diz o que aconteceu ou o que correu mal. Sem servidor, as notas ficam simplesmente no telemóvel.
+
+Dois widgets padrão de ecrã inicial, para qualquer launcher: a última nota (uma linha, + para escrever uma) e as últimas notas em lista. O Reader's Launcher mostra o mesmo no seu bloco de notas.
+
+Sem conta em lado nenhum além do seu próprio servidor, sem rastreio. Inglês, francês, alemão, espanhol, português, russo. Software livre, licença MIT.
+
+Pierre Gallaz · desenvolvido com Claude Code

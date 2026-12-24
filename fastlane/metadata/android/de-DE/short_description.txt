@@ -1,0 +1,1 @@
+Schwarz-weiße Notizen als reiner Text für E-Ink, je eine .txt, WebDAV-Sync
